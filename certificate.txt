@@ -1,0 +1,6 @@
+summation d 5 length 28613975 wall 71.996
+summation d 7 length 23666263 wall 70.253
+elapsed 180.46 38808661 66438614 66438562 max 35381579 position 23662026
+completed 20000000 210.5
+parity 0 max 35381579 index 23662026
+parity 1 max 30473258 index 34899429

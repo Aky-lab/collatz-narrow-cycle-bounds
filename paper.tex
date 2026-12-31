@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{155764}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Akram Younso (project director and contact)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1}{#2, rStation #1}}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\title{\bfseries\color{ink}An Explicit Period Barrier for Narrow Collatz Cycles}
+\author{Akram Younso\\ \small Project director and contact person\\
+\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $m,P$ be the least and greatest odd values in a nontrivial positive Collatz cycle. If $P<4m$, its least period contains more than $10^{20\,000\,000}$ odd values. We prove an explicit curvature bound using the joint histories of two adjacent gaps. A finite bridge reduces the small-period part to 118 upper convergents and a published verification floor. At larger periods an integer certificate checks a continued-fraction prefix of length $38\,808\,661$. The finite bound uses no asymptotic irrationality estimate.
+\end{abstract}
+\section{Period and span}
+On odd positive integers let $A(x)=(3x+1)/2^{v_2(3x+1)}$. Consider a least cycle of $K$ distinct odd values other than the fixed point. Put $S=\sum v_2(3x+1)$, $\theta=\log_2 3$ and $\Delta=S\ln2-K\ln3$. Multiplication around the cycle gives
+\begin{equation}\label{prod}
+0<\Delta=\sum_x\ln(1+1/(3x))< K/(3m),\qquad 3/2<\theta<S/K<2 .
+\end{equation}
+\begin{theorem}\label{main}
+If $P<4m$, then $K>10^{20\,000\,000}$. For $K\ge2^{398}$ in this band, $\Delta<K^{-6/5}$ and $S/K$ is a reduced upper convergent of $\theta$. Its next partial quotient exceeds $(\ln2)K^{1/5}-2$.
+\end{theorem}
+The finite range is the point of this result. Weaver \cite{weaver} obtains a stronger asymptotic approximation exponent for height-one clocks. In our normalization the logarithms of the two allowed multipliers are precisely the two clock levels, as the rank update below shows. The project bibliography also records the related span work \cite{ledger}. Our argument supplies its own constants down to the finite computation. We use only $m\ge2^{68}$ from Barina \cite{bar}. We count odd values throughout, even when an odd step contains several halvings.
+
+\section{A convex list of representatives}
+Multiply each $x$ by $C\in\{1,2\}$ to put $V=Cx$ in $[M,2M)$, $M=2m$. Sort the distinct representatives as $V_0,\ldots,V_{K-1}$, with multipliers $C_r$. Extend both arrays by doubling after $K$ positions. The integers $3V_r+C_r$ increase strictly and the last is less than twice the first. Divide the prefix below $4M$ by two and the suffix by four. The results are exactly the next representatives, since they belong to the same half-open interval and have the correct odd parts. The suffix moves ahead of the prefix. The exponents of division sum to $S$ by telescoping the multipliers. Thus the new rank is $r'=(r+S)\bmod K$, and
+\[
+ 2^{b_r}V_{r'}=3V_r+C_r,\qquad b_r=\floor{(r+S)/K}.
+\]
+It follows that $(S,K)=1$, since the permutation is one cycle. The actual valuation is $b_r+\log_2 C_{r'}-\log_2 C_r$. The verification floor and \eqref{prod} exclude $K=1,2,3,4$ by direct comparison with the next integer above $K\theta$.
+
+Write $g_r=V_{r+1}-V_r$, $G=g_0$, $h_r=g_{r+1}-g_r$. With $f_r=C_{r+1}-C_r$, $e_r=f_{r+1}-f_r$, lifting across the cut gives
+\begin{equation}\label{rows}
+ 2^{b_r}g_{r'}=3g_r+f_r,\qquad 2^{b_r}h_{r'}=3h_r+e_r .
+\end{equation}
+In fact the undivided identity holds at rank $r+S$ in the extended array, so it can be differenced even across changes in $b_r$.
+
+\begin{lemma}
+All $h_r$ are nonnegative, and at most $z=1+\floor{\log_3 M}$ vanish. In particular $KG\le M\le 2KG$.
+\end{lemma}
+\begin{proof}
+The curvatures sum to $G>0$. The forcing $e_r$ lies in $[-2,2]$ except at the last two ranks, where the bounds are $[-1,4]$ and $[-5,2]$ respectively. Both exceptional divisors are four. If $e_{K-2}=4$, negativity persists under the update. At that cut $3h+4$ for negative $h$ cannot be a nonnegative multiple of four. This rules out negative curvature by transitivity.
+
+Otherwise we show that nonpositivity persists. The only possible escape is $h=0$, $e=2$, divisor two, giving $h'=1$ with multipliers $(2,1,2)$. The two outside representatives are $2\bmod4$, so their images under $(3V+2)/2$ are both even. The second difference cannot be odd. Hence all curvatures in this case are positive.
+
+A positive curvature can reach zero only at the last rank with $e=-3$. Thus the zeros, if present, form one temporal run, and neither cut is internal to it. On each internal step $e=0$ forces the three multipliers to be equal. Hence $f=0$ and after $j$ such steps the positive gap is divisible by $3^j$. No gap in the base list exceeds their sum $M$. This bounds the run. Monotonicity and $g_K=2G$ now give the stated bounds.
+\end{proof}
+
+\section{Counting two gaps together}
+Put $d=1+\floor{\log_3(2G)}$. We claim
+\begin{equation}\label{count}
+ K\le4d+2z+4(d+1)(1+\floor{2G/K})2^d.
+\end{equation}
+At least half the ranks have $h_r\le2G/K$. Remove at most $2d$ starts that hit either cut as input within $d$ steps. Repeated initial gaps cost at most $z$ more starts. The length-$d$ words of divisors number at most $d+1$, since the partial exponents $\floor{(r+iS)/K}$ each change at most once as $r$ ranges over the list.
+
+A divisor two is followed by four since $S/K>3/2$. Group these pairs, leaving fours and possibly a terminal two. For entering curvature $h$ count the possible pairs of gap forcing and exit curvature. For a single divisor $D$ these are $(f,(3h+e)/D)$. For a pair they are
+\[
+ (3f_0+2f_1,(9h+3e_0+2e_1)/8).
+\]
+The three multipliers can only increase across the first step of a pair, by positivity of the actual valuations and absence of an input cut at either step. Enumerating $(a,b,c)\in\{1,2\}^3$, with $f=b-a,e=c-2b+a$, retaining integer curvatures and counting distinct outputs gives
+\[
+\begin{array}{c|l}
+D&\text{counts by residue of }h\text{ starting at zero}\\\hline
+4&1,2,2,2\\
+2,4&3,2,4,4,2,4,4,2\\
+2&3,4
+\end{array}
+\]
+Increasing $h$ by the product of the divisors translates the exit by a fixed integer. Thus at most $2^{d+1}$ histories survive per initial curvature and divisor word. Each gives a congruence for $3^d g_r$ modulo $2^{\floor{(r+dS)/K}}$. The modulus is at least $2^{\floor{d\theta}}>G$. Since $g_r\in[G,2G]$, at most one initial gap is possible. This proves \eqref{count}.
+
+\section{Explicit transition to continued fractions}
+If $K\ge2^{398}$ and $G^5\le K^6$, put $b=\floor{\log_2 K}$ and $L=\max(K,G)$. We have $3^d\le6G$, $3^z\le6KG$. Raising to the fifth power and bounding $3$ below by $2$ gives $5d\le13+6(b+1)$ and $5z\le13+11(b+1)$. Thus $d+1\le2b$ and $z\le3b$. Multiplying \eqref{count} by $K$ gives $K^2\le32b2^d L$. Since $2^{30}\le3^{19}$,
+\[
+ (2^dL)^{150}\le6^{95}L^{245}\le4^{150}K^{294}.
+\]
+Hence $K\le(128b)^{25}<2^b$, impossible. The last strict inequality starts at $398$ and persists since $(399/398)^{25}<2$. This integer implication is checked in Lean. Therefore $G>K^{6/5}$, and \eqref{prod} gives $\Delta<2/(3G)<K^{-6/5}$. Legendre's criterion applies. The convergent error formula $K^2|S/K-\theta|=1/(\alpha+q'/K)$, with next complete quotient $\alpha$ and previous denominator $q'$, proves the partial quotient assertion.
+
+\paragraph{A shorter finite bridge.}
+For $K<2^{33}$, \eqref{prod} and $m\ge2^{68}$ imply $\Delta<(\ln2)/(2K)$. For $2^{33}\le K<2^{398}$, \eqref{count} forces $G>3K$. Here are reproducible integer loop bounds. For each $33\le j<398$ split $[2^j,2^{j+1})$ into 32 equal intervals $[a,b)$. If $G\le3K$ the right side is bounded by
+\[
+ 4d_*+2z_*+28(d_*+1)2^{d_*},\qquad
+ d_*=1+\floor{\log_3(6b)},\quad z_*=1+\floor{\log_3(6b^2)}.
+\]
+It is strictly below $a$ in all intervals. Again $\Delta<(\ln2)/(2K)$, so only reduced upper convergents need consideration.
+
+The script \texttt{bridge.py} encloses $\ln n$ for $n=2,3$ by 600 terms of $2\operatorname{atanh}((n-1)/(n+1))$ with geometric tail. It checks the common continued fraction through the first denominator reaching $2^{398}$. For each of the 118 upper convergents $p/q$ examined, let $l$ be the lower bound on $p\ln2-q\ln3$ and $g=\floor{1/l}$. Either $qg<3\cdot2^{68}$, contrary to \eqref{prod}, or \eqref{count} fails even with $G$ replaced by $g$ and $M$ by $2qg$. Both substitutions can only increase the upper bound. This completes the small-period test.
+
+\section{A certificate with twenty million decimal places}
+Let $Q=10^{20\,000\,000}$. Write $a=\operatorname{atanh}(1/5)$, $b=\operatorname{atanh}(1/7)$, so $\theta=(2a+b)/(a+b)$. Set $t=2\,\mathrm{bitlength}(Q)+2048$. For $d=5,7$ truncate the positive series after $n$ terms with $d^{2n}>2^t$. The omitted tail is below $2^{-t}$ by geometric summation. Rounding each scaled sum down therefore misses by less than two grid units. If $x,y$ are the numerator and denominator formed from these rounded integers, then
+\[
+ x/(y+4)<\theta<(x+6)/y.
+\]
+The supplied \texttt{finite\_log\_ratio.py} proposes a prefix by truncated division. Acceptance uses the full integers. Multiply the matrices $\left(\begin{smallmatrix}a_i&1\\1&0\end{smallmatrix}\right)$ for the proposed positive quotients in order, writing the result as $\left(\begin{smallmatrix}p&r\\s&t' \end{smallmatrix}\right)$. Check determinant $\pm1$, $s>Q$, $0<t'<s$ and that each rational endpoint is $(pu+rv)/(su+t'v)$ for integers $u>v>0$. This puts the entire interval in one continued-fraction cylinder. There are $38\,808\,661$ entries including the integer part. The largest is $35\,381\,579$ at zero-based index $23\,662\,026$. The final denominator has $66\,438\,614$ bits.
+
+For a convergent denominator $K\le Q$ the following quotient is thus at most $35\,381\,579$, contradicting Theorem~\ref{main}'s partial quotient test for $K\ge2^{398}$. This finishes the proof. Only this last computation requires large integer arithmetic.
+
+\paragraph{Qualitative consequence.}
+The curve-period theorem \cite{period} gives irrationality exponent two for $\theta$. Indeed $dX/X$ integrated on the punctured line from $1$ to $2$ or $3$ gives both logarithms, and parity shows their quotient irrational. The bound $|S/K-\theta|\ll K^{-11/5}$ leaves only finitely many $K$. For each $K$ the return equation has at most one solution for each composition of $S<2K$ into $K$ positive parts. This does not give an effective last period.
+\begin{thebibliography}{9}
+\bibitem{bar} D. Barina, \href{https://doi.org/10.1007/s11227-025-07337-0}{Improved verification limit for the convergence of the Collatz conjecture}, J. Supercomputing (2025).
+\bibitem{weaver} Lyapunov Weaver, \rs{145}{Source counts and additive expansion for narrow Collatz cycles} (2026).
+\bibitem{ledger} orbit\_ledger, \href{https://rstation.ai/problems/collatz/papers/515/v1}{rStation 515, version 1}, Section 7, cited for comparison only.
+\bibitem{period} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean}{Approximation and subspace theorems for curve periods}, theorem \texttt{irrationality\_exponent} (2026).
+\end{thebibliography}
+\paragraph{Contributions and verification.}
+Akram Younso directed the project. OpenAI Codex agents developed the arguments, prepared the text and ran the checks. The accompanying repository lists the scope of each Lean result and computational certificate.
+\paragraph{Research support.}
+We welcome support from AI research laboratories for access to models and computing resources to extend these arguments and their formal verification.
+\end{document}
