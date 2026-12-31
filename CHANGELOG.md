@@ -1,6 +1,6 @@
 # Changelog
 
-## Initial private draft
+## v1.0
 
 The earlier working range ended at ten million decimal places. A shorter proof bridges to the large continued fraction using the published Barina floor. The interval calculation doubles the number of decimal places.
 

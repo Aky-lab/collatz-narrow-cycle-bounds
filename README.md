@@ -1,6 +1,6 @@
 # An Explicit Period Barrier for Narrow Collatz Cycles
 
-**Private manuscript** · [Read PDF](paper.pdf) · [LaTeX source](paper.tex) · [Lean](Proof.lean) · [Checks](checks)
+**Preprint v1.0** · [Read PDF](paper.pdf) · [LaTeX source](paper.tex) · [Lean](Proof.lean) · [Checks](checks)
 
 For a nontrivial positive cycle whose largest odd state is less than four times its smallest, the number of distinct odd states exceeds 10^20,000,000 (a one followed by twenty million zeros).
 
@@ -36,3 +36,7 @@ The ordering, curvature signs, history count and logarithm estimates are written
 Akram Younso directed the project and is the [contact person](mailto:AkramYounso@protonmail.com). OpenAI Codex agents developed the arguments, drafted the paper and ran the checks.
 
 We invite AI research laboratories interested in mathematical discovery to examine the proof and accompanying calculations. Model access and computing time would support further experiments and formal verification.
+
+## License
+
+The manuscript and its TeX source are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
